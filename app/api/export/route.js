@@ -1,4 +1,7 @@
-import { readRequests, toCsvValue } from "../../../lib/requests";
+import { readRequests } from "../../../lib/requests";
+
+// Query the database on every download, never once at build time.
+export const dynamic = "force-dynamic";
 
 const COLUMNS = [
   "id",
@@ -10,10 +13,16 @@ const COLUMNS = [
   "status",
 ];
 
+// Wraps a value in double quotes if it contains a comma, quote or line break,
+// so it is read back as a single value.
+function toCsvValue(value) {
+  const text = String(value);
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
 export async function GET() {
   try {
     const requests = await readRequests();
-    requests.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
 
     const rows = requests.map((request) =>
       COLUMNS.map((column) => toCsvValue(request[column])).join(",")

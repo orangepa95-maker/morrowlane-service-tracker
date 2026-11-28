@@ -139,7 +139,7 @@ There's no `id` column on purpose — whatever stores your data will assign ids.
 
 ## About `.env.example`
 
-`.env.example` lists two placeholder values, `SUPABASE_URL` and `SUPABASE_ANON_KEY`. **You won't need real values until the final step of the build path.** When you get there, copy the file (`cp .env.example .env.local`) and fill in the values from your own Supabase project.
+`.env.example` lists two placeholder values, `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. The secret key is for server code only: never put it in browser code or in a `NEXT_PUBLIC_` variable. **You won't need real values until the final step of the build path.** When you get there, copy the file (`cp .env.example .env.local`) and fill in the values from your own Supabase project.
 
 `.env.local` holds your real keys. Never commit it — it's already in `.gitignore`, and it needs to stay there.
 

@@ -71,10 +71,12 @@ export async function POST(request) {
   }
 }
 
+// Query the database on every call, never once at build time.
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const requests = await readRequests();
-    requests.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
     return Response.json({ requests }, { status: 200 });
   } catch (error) {
     console.error("GET /api/requests failed:", error);
